@@ -26,7 +26,7 @@ export default function Dialog({ title, onClose, children, footer }) {
 
     return () => {
       if (previouslyFocused instanceof HTMLElement) {
-        previouslyFocused.focus();
+        requestAnimationFrame(() => previouslyFocused.focus());
       }
     };
   }, []);
