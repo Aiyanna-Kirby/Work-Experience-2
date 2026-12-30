@@ -19,7 +19,7 @@ const SORTERS = {
   createdAt: (a, b) => (a.createdAt < b.createdAt ? 1 : -1),
 };
 
-export default function CustomersPage() {
+export default function CustomersPage({ onSave }) {
   const { api } = useOutletContext();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -163,6 +163,13 @@ export default function CustomersPage() {
         <PlanEditorDialog
           customer={editing}
           api={api}
+          onSave={(updatedCustomer) => {
+            setRows((currentRows) =>
+              currentRows.map((row) =>
+                row.id === updatedCustomer.id ? updatedCustomer : row,
+              ),
+            );
+          }}
           onClose={() => setEditing(null)}
         />
       )}
