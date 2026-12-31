@@ -7,6 +7,7 @@ import EmptyState from "../components/EmptyState";
 import { TableSkeleton } from "../components/Skeleton";
 import PlanEditorDialog from "./PlanEditorDialog";
 import { comparePlans, formatDate, formatNumber } from "../utils/format";
+import AccountSwitcher from "../layout/AccountSwitcher";
 
 const STATUS_FILTERS = ["all", "active", "trialing", "past_due", "churned"];
 
@@ -19,7 +20,7 @@ const SORTERS = {
   createdAt: (a, b) => (a.createdAt < b.createdAt ? 1 : -1),
 };
 
-export default function CustomersPage({ onSave }) {
+export default function CustomersPage({ onSave, account }) {
   const { api } = useOutletContext();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -43,7 +44,7 @@ export default function CustomersPage({ onSave }) {
 
   useEffect(() => {
     load();
-  }, []);
+  }, [api]);
 
   const visible = rows
     .filter((row) => status === "all" || row.status === status)
