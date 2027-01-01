@@ -42,7 +42,7 @@ export default function CustomersPage() {
 
   useEffect(() => {
     load()
-  }, [])
+  }, []api)
 
   const visible = rows
     .filter((row) => status === 'all' || row.status === status)
